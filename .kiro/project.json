@@ -1,0 +1,10 @@
+{
+  "name": "DateFix",
+  "type": "single-purpose-website",
+  "description": "A clean and simple tool that converts any messy natural language date into standard formats instantly.",
+  "version": "1.0.0",
+  "author": "YOUR NAME",
+  "createdAt": "2025-11-30",
+  "stack": ["HTML", "CSS", "JavaScript", "Chrono.js"],
+  "status": "complete"
+}

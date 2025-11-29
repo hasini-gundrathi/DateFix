@@ -1,0 +1,405 @@
+/* ===== CSS Variables (Light Theme - Default) ===== */
+:root {
+    --bg-primary: #f5f7f5;
+    --bg-secondary: #ffffff;
+    --text-primary: #1a202c;
+    --text-secondary: #4a5568;
+    --accent: #2f855a; /* Green */
+    --accent-hover: #276749;
+    --accent-success: #48bb78;
+    --error: #c53030;
+    --error-bg: #fff0f0; /* Lighter error background */
+    --error-text: #c53030;
+    --error-border: #f8c0c0;
+    --warning-border: #ffc107;
+    --warning-glow: rgba(255, 193, 7, 0.15);
+    --toast-icon-bg: rgba(72, 187, 120, 0.2);
+    --toast-shadow: rgba(0, 0, 0, 0.2);
+    --shadow: rgba(0, 0, 0, 0.08);
+    --shadow-hover: rgba(0, 0, 0, 0.12);
+    --border-color: #e2e8f0;
+    --border-radius: 16px;
+    --border-radius-small: 12px;
+    --focus-ring: 0 0 0 3px rgba(47, 133, 90, 0.4);
+}
+
+/* ===== Dark Theme Overrides ===== */
+/* We use the 'dark' class on the HTML tag for system-wide color switching */
+html.dark {
+    --bg-primary: #1a202c;
+    --bg-secondary: #2d3748;
+    --text-primary: #f7fafc;
+    --text-secondary: #a0aec0;
+    --accent: #48bb78; /* Brighter green for dark mode */
+    --accent-hover: #38a169;
+    --error-bg: #4c1a1a;
+    --error-text: #fdd8d8;
+    --error-border: #a54747;
+    --border-color: #4a5568;
+    --shadow: rgba(255, 255, 255, 0.05);
+    --shadow-hover: rgba(255, 255, 255, 0.1);
+}
+
+/* Kiro: Base Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ===== Header and Toggle ===== */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-top: 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: var(--accent);
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px var(--shadow);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.05);
+    border-color: var(--accent);
+}
+
+.theme-toggle .icon {
+    font-size: 1.2rem;
+    transition: transform 0.2s ease;
+}
+
+/* ===== Input Section ===== */
+.input-card {
+    background-color: var(--bg-secondary);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 10px var(--shadow);
+    border: 1px solid var(--border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-card label {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+}
+
+#dateInput {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-small);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#dateInput:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
+}
+
+.hint {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 8px;
+}
+
+.hint-tip {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: 5px;
+}
+
+/* ===== Error and Toast ===== */
+.error-message {
+    color: var(--error-text);
+    background-color: var(--error-bg);
+    border: 1px solid var(--error-border);
+    padding: 10px;
+    border-radius: var(--border-radius-small);
+    margin: 15px 0;
+    text-align: center;
+    font-weight: 600;
+    min-height: 40px; /* Ensure space when empty */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.error-message:not(:empty) {
+    opacity: 1;
+    visibility: visible;
+}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background-color: var(--accent-success);
+    color: white;
+    padding: 12px 20px;
+    border-radius: var(--border-radius-small);
+    box-shadow: 0 4px 15px var(--toast-shadow);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.toast-icon {
+    background: var(--toast-icon-bg);
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+}
+
+/* ===== Output Section (Grid) ===== */
+.output-section {
+    margin-top: 30px;
+}
+
+.output-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.output-card {
+    background-color: var(--bg-secondary);
+    padding: 15px;
+    border-radius: var(--border-radius-small);
+    box-shadow: 0 2px 5px var(--shadow);
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.15s ease;
+}
+
+.output-card:hover {
+    box-shadow: 0 4px 10px var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+.output-content {
+    flex-grow: 1;
+    min-width: 0; /* Ensures content respects flex container width */
+}
+
+.format-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.output-value {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: monospace; /* For technical formats */
+}
+
+.copy-btn {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background 0.2s ease, transform 0.1s ease;
+    margin-left: 10px;
+    flex-shrink: 0;
+}
+
+.copy-btn:hover {
+    background: var(--bg-primary);
+}
+
+.copy-btn:focus {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+
+/* ===== Calculations Section ===== */
+.calculations-section {
+    margin-top: 30px;
+    background-color: var(--bg-secondary);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 5px var(--shadow);
+    border: 1px solid var(--border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.calculations-heading {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+}
+
+.calculations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.calc-item {
+    padding: 15px;
+    border: 1px dashed var(--border-color);
+    border-radius: var(--border-radius-small);
+    text-align: center;
+    transition: border-color 0.3s ease;
+}
+
+.calc-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.calc-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-top: 5px;
+}
+
+/* ===== Action Buttons ===== */
+.action-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.action-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: var(--border-radius-small);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.action-btn:active {
+    transform: translateY(0);
+}
+
+.action-btn:focus {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+/* Share button specific style (to match the download button look) */
+.action-buttons .action-btn:nth-child(2) {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 2px solid var(--accent);
+}
+
+.action-buttons .action-btn:nth-child(2):hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* ===== Responsive Adjustments ===== */
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+    .subtitle {
+        font-size: 1rem;
+    }
+    .input-card {
+        padding: 20px;
+    }
+    .output-grid {
+        grid-template-columns: 1fr;
+    }
+    .calculations-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

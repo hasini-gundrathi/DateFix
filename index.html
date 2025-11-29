@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Transform any date into clean, standardized formats instantly">
+    <title>DateFix - Simple Date Formatter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <!-- Chrono.js for natural language date parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/chrono-node@2.7.6/dist/chrono.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>DateFix</h1>
+            <p class="subtitle">Enter a date in any format and I'll clean it for you</p>
+        </header>
+
+        <!-- Dark Mode Toggle -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+            <span class="icon" aria-hidden="true">🌙</span>
+        </button>
+
+        <!-- Input Section -->
+        <section class="input-card" aria-labelledby="input-label">
+            <label id="input-label" for="dateInput">Type or paste your date here</label>
+            <input 
+                type="text" 
+                id="dateInput" 
+                placeholder="Try: tomorrow, 27/11/2025, Feb 2 2024, next Friday, end of month..."
+                autocomplete="off"
+                aria-describedby="hint-text error-message"
+                aria-invalid="false"
+            >
+            <p id="hint-text" class="hint">Supports natural language like "next Friday", formats like 27/11/2025, written dates like "Feb 2, 2025", and time+date combinations</p>
+            <p class="hint-tip">💡 Tip: Try "tomorrow", "in two weeks", "end of month", or any date format you can think of!</p>
+        </section>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage" role="alert" aria-live="polite"></div>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast" role="status" aria-live="polite">
+            <span class="toast-icon" aria-hidden="true">✓</span>
+            <span class="toast-text">Copied! Ready to paste.</span>
+        </div>
+
+        <!-- Output Section -->
+        <section class="output-section" id="outputSection" aria-labelledby="output-heading">
+            <h2 id="output-heading" class="visually-hidden">Formatted dates</h2>
+            
+            <div class="output-grid">
+                <div class="output-card" data-format="iso">
+                    <div class="output-content">
+                        <span class="format-label" id="label-iso">ISO (YYYY-MM-DD)</span>
+                        <span class="output-value" id="outputIso" aria-labelledby="label-iso outputIso"></span>
+                    </div>
+                    <button class="copy-btn" data-target="outputIso" aria-label="Copy ISO format">
+                        <span class="copy-icon" aria-hidden="true">📋</span>
+                    </button>
+                </div>
+
+                <div class="output-card" data-format="european">
+                    <div class="output-content">
+                        <span class="format-label" id="label-european">European (DD/MM/YYYY)</span>
+                        <span class="output-value" id="outputEuropean" aria-labelledby="label-european outputEuropean"></span>
+                    </div>
+                    <button class="copy-btn" data-target="outputEuropean" aria-label="Copy European format">
+                        <span class="copy-icon" aria-hidden="true">📋</span>
+                    </button>
+                </div>
+
+                <div class="output-card" data-format="us">
+                    <div class="output-content">
+                        <span class="format-label" id="label-us">US (MM/DD/YYYY)</span>
+                        <span class="output-value" id="outputUs" aria-labelledby="label-us outputUs"></span>
+                    </div>
+                    <button class="copy-btn" data-target="outputUs" aria-label="Copy US format">
+                        <span class="copy-icon" aria-hidden="true">📋</span>
+                    </button>
+                </div>
+
+                <div class="output-card" data-format="full">
+                    <div class="output-content">
+                        <span class="format-label" id="label-full">Full Month</span>
+                        <span class="output-value" id="outputFull" aria-labelledby="label-full outputFull"></span>
+                    </div>
+                    <button class="copy-btn" data-target="outputFull" aria-label="Copy full month format">
+                        <span class="copy-icon" aria-hidden="true">📋</span>
+                    </button>
+                </div>
+
+                <div class="output-card" data-format="weekday">
+                    <div class="output-content">
+                        <span class="format-label" id="label-weekday">With Weekday</span>
+                        <span class="output-value" id="outputWeekday" aria-labelledby="label-weekday outputWeekday"></span>
+                    </div>
+                    <button class="copy-btn" data-target="outputWeekday" aria-label="Copy weekday format">
+                        <span class="copy-icon" aria-hidden="true">📋</span>
+                    </button>
+                </div>
+
+                <div class="output-card" data-format="unix">
+                    <div class="output-content">
+                        <span class="format-label" id="label-unix">Unix Timestamp</span>
+                        <span class="output-value" id="outputUnix" aria-labelledby="label-unix outputUnix"></span>
+                    </div>
+                    <button class="copy-btn" data-target="outputUnix" aria-label="Copy Unix timestamp">
+                        <span class="copy-icon" aria-hidden="true">📋</span>
+                    </button>
+                </div>
+
+                <div class="output-card" data-format="rfc">
+                    <div class="output-content">
+                        <span class="format-label" id="label-rfc">RFC 5322</span>
+                        <span class="output-value" id="outputRfc" aria-labelledby="label-rfc outputRfc"></span>
+                    </div>
+                    <button class="copy-btn" data-target="outputRfc" aria-label="Copy RFC format">
+                        <span class="copy-icon" aria-hidden="true">📋</span>
+                    </button>
+                </div>
+
+                <div class="output-card" data-format="iso8601">
+                    <div class="output-content">
+                        <span class="format-label" id="label-iso8601">ISO 8601 Full</span>
+                        <span class="output-value" id="outputIso8601" aria-labelledby="label-iso8601 outputIso8601"></span>
+                    </div>
+                    <button class="copy-btn" data-target="outputIso8601" aria-label="Copy ISO 8601 format">
+                        <span class="copy-icon" aria-hidden="true">📋</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Extra Calculations -->
+            <div class="calculations-section">
+                <h3 class="calculations-heading">Additional Info</h3>
+                <div class="calculations-grid">
+                    <div class="calc-item">
+                        <span class="calc-label">Day of Year</span>
+                        <span class="calc-value" id="calcDayOfYear"></span>
+                    </div>
+                    <div class="calc-item">
+                        <span class="calc-label">Week Number</span>
+                        <span class="calc-value" id="calcWeekNumber"></span>
+                    </div>
+                    <div class="calc-item">
+                        <span class="calc-label">Days from Today</span>
+                        <span class="calc-value" id="calcDaysFromToday"></span>
+                    </div>
+                    <div class="calc-item" id="ageCalcItem" style="display: none;">
+                        <span class="calc-label">Age</span>
+                        <span class="calc-value" id="calcAge"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-btn" id="downloadBtn" aria-label="Download results as text file">
+                    <span aria-hidden="true">💾</span> Download
+                </button>
+                <button class="action-btn" id="shareBtn" aria-label="Share this tool">
+                    <span aria-hidden="true">🔗</span> Share
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
